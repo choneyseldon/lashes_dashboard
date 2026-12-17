@@ -3,13 +3,18 @@
 // Accepts the names set by hand or by Supabase's Vercel integration.
 import { writeFileSync } from 'node:fs';
 
+// Fallback values for this project. The publishable key is public by design;
+// the database rules in supabase/migrations keep the data private.
+const DEFAULT_URL = 'https://ralwsymrxrxwlwrmywap.supabase.co';
+const DEFAULT_KEY = 'sb_publishable_3VW657iv7K4W1-A9BrmyQA_UXhyIelk';
+
 const pick = (...names) => names.map((n) => process.env[n]).find((v) => v && v.trim())?.trim();
 
-const url = pick('SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL');
+const url = pick('SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL') || DEFAULT_URL;
 const key = pick(
   'SUPABASE_PUBLISHABLE_KEY', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
   'SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_ANON_KEY',
-);
+) || DEFAULT_KEY;
 
 if (!url || !key) {
   console.error('Missing SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY (or SUPABASE_ANON_KEY) in Vercel environment variables.');
