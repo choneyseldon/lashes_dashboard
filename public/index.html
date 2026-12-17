@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lash Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-view" class="login hidden">
+    <form id="login-form" class="card login-card">
+      <h1>Lash Admin</h1>
+      <label>Email<input type="email" name="email" required autocomplete="username"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button type="submit" class="btn primary">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" class="hidden">
+    <header class="topbar">
+      <h1>Lash Admin</h1>
+      <nav class="tabs">
+        <button class="tab active" data-tab="orders">Orders <span id="order-count" class="pill">0</span></button>
+        <button class="tab" data-tab="products">Lash styles</button>
+      </nav>
+      <button id="logout" class="btn ghost">Sign out</button>
+    </header>
+
+    <main>
+      <div id="tab-orders" class="tab-panel">
+        <div class="toolbar">
+          <input id="order-search" type="search" placeholder="Search name, phone, location…">
+          <select id="order-filter">
+            <option value="">All</option>
+            <option value="pickup">Pickup</option>
+            <option value="delivery">Delivery</option>
+          </select>
+          <button id="add-order" class="btn primary">+ New order</button>
+        </div>
+        <div id="orders-list" class="list"></div>
+      </div>
+
+      <div id="tab-products" class="tab-panel hidden">
+        <div class="toolbar">
+          <input id="product-search" type="search" placeholder="Search lash styles…">
+          <button id="add-product" class="btn primary">+ New lash style</button>
+        </div>
+        <div id="products-grid" class="grid"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Product form -->
+  <dialog id="product-dialog">
+    <form id="product-form" method="dialog" class="form">
+      <h2 id="product-form-title">New lash style</h2>
+      <input type="hidden" name="id">
+      <label>Name<input name="name" required maxlength="100"></label>
+      <label>Description<textarea name="description" rows="2" maxlength="500"></textarea></label>
+      <div class="row">
+        <label>Price<input name="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Stock<input name="stock" type="number" min="0" step="1" required inputmode="numeric"></label>
+      </div>
+      <label>Sample photo
+        <input name="photo" type="file" accept="image/*">
+      </label>
+      <img id="photo-preview" class="preview hidden" alt="Photo preview">
+      <p class="error" id="product-error"></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Order form -->
+  <dialog id="order-dialog">
+    <form id="order-form" method="dialog" class="form">
+      <h2 id="order-form-title">New order</h2>
+      <input type="hidden" name="id">
+      <label>Customer name<input name="customer_name" required maxlength="100"></label>
+      <label>Contact number<input name="contact_number" type="tel" required maxlength="30"></label>
+      <fieldset class="segmented">
+        <legend>Pickup or delivery</legend>
+        <label><input type="radio" name="fulfillment" value="pickup" checked> Pickup</label>
+        <label><input type="radio" name="fulfillment" value="delivery"> Delivery</label>
+      </fieldset>
+      <label>Location <span id="location-hint" class="muted">(optional for pickup)</span>
+        <input name="location" maxlength="200">
+      </label>
+      <div class="row">
+        <label class="grow">Lash style<select name="product_id" required></select></label>
+        <label>Qty<input name="quantity" type="number" min="1" step="1" value="1" required inputmode="numeric"></label>
+      </div>
+      <label id="status-field" class="hidden">Status
+        <select name="status">
+          <option value="pending">Pending</option>
+          <option value="ready">Ready</option>
+          <option value="out_for_delivery">Out for delivery</option>
+        </select>
+      </label>
+      <label>Notes<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+      <p class="error" id="order-error"></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
