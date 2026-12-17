@@ -155,13 +155,19 @@ async function loadAll() {
     sb.from('orders').select('*, order_items(*)').neq('status', 'completed').order('created_at', { ascending: true }),
     sb.rpc('dashboard_stats', { p_tz: TZ }),
   ]);
-  const err = p.error || o.error;
-  if (err) return toast(friendlyError(err), true);
-  state.products = p.data;
-  state.orders = o.data.map((x) => ({ ...x, order_items: [...x.order_items].sort((a, b) => a.id - b.id) }));
+  // Show whatever loaded; never blank the screen because one part failed.
+  const problems = [p.error, o.error, s.error].filter(Boolean);
+  if (!p.error) state.products = p.data;
+  if (!o.error) state.orders = o.data.map((x) => ({ ...x, order_items: [...(x.order_items ?? [])].sort((a, b) => a.id - b.id) }));
   state.stats = s.error ? null : s.data;
-  if (s.error) console.warn('dashboard_stats', s.error);
+  showBanner(problems.length ? friendlyError(o.error || p.error || s.error) : '');
   renderAll();
+}
+
+function showBanner(msg) {
+  const b = $('#banner');
+  b.textContent = msg ? `${msg} Your data is safe. It just can't be shown until this is fixed.` : '';
+  b.classList.toggle('hidden', !msg);
 }
 
 let reloadTimer;
